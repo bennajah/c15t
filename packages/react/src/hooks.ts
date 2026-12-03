@@ -61,6 +61,8 @@ import {
 import type { Theme } from './types/theme';
 import { useUIConfig } from './ui-config-context';
 
+export { useLegalLinks } from './hooks/use-legal-links';
+
 /**
  * Full snapshot accessor. Escape hatch for consumers that genuinely need
  * multiple slices. Prefer narrow hooks for re-render isolation.

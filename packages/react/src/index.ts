@@ -48,6 +48,8 @@ export type {
 	KernelOverrides,
 	KernelTransport,
 	KernelUser,
+	LegalLink,
+	LegalLinks,
 	Listener,
 	HostedModeOptions,
 	PolicyRule,

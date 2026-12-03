@@ -21,6 +21,38 @@ group: reference
   | Save an explicit choice | `useSaveConsents()` |
   | Open or close a consent surface | `useSetActiveUI()` |
   | Acknowledge a notice | `useDismissNotice()` |
+  | Legal links configured on the provider | `useLegalLinks()` |
+</section>
+
+<section id="legal-links">
+  `useLegalLinks()` returns the links from the provider's `legalLinks` option,
+  or `undefined` when none are configured. Render only the links your config
+  sets; the hook does not add URLs or labels.
+
+  ```tsx title="components/legal-links.tsx"
+  'use client';
+
+  import { useLegalLinks } from 'c15t/react';
+
+  export function LegalLinks() {
+  	const links = useLegalLinks();
+  	if (!links) return null;
+
+  	return (
+  		<nav aria-label="Legal">
+  			{links.privacyPolicy && (
+  				<a
+  					href={links.privacyPolicy.href}
+  					target={links.privacyPolicy.target}
+  					rel={links.privacyPolicy.rel}
+  				>
+  					{links.privacyPolicy.label ?? 'Privacy policy'}
+  				</a>
+  			)}
+  		</nav>
+  	);
+  }
+  ```
 </section>
 
 <section id="save-guidance">

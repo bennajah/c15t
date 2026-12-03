@@ -4,19 +4,13 @@ import { resolveTranslations } from '@c15t/ui/utils';
 import { useContext, useMemo, useSyncExternalStore } from 'react';
 
 import { KernelContext } from '~/context';
+import { useLegalLinks } from '~/hooks/use-legal-links';
 import { useServerSnapshot } from '~/kernel-selector';
-import { useUIConfig, V3UIConfigContext } from '~/ui-config-context';
+import { useUIConfig } from '~/ui-config-context';
 import { defaultTranslationConfig } from '~/utils/default-translation-config';
 import { mergeSlotProps } from '~/utils/merge-slot-props';
 
 const noopSubscribe = () => () => undefined;
-
-const useLegalLinksConfig = function useLegalLinksConfig():
-	| LegalLinksType
-	| undefined {
-	const v3Config = useContext(V3UIConfigContext);
-	return v3Config.legalLinks;
-};
 
 const useLegalLinkTranslations = function useLegalLinkTranslations():
 	| Record<string, string>
@@ -50,7 +44,7 @@ const useLegalLinkTranslations = function useLegalLinkTranslations():
 export const useFilteredLegalLinks = function useFilteredLegalLinks(
 	links?: (keyof LegalLinksType)[] | null
 ): LegalLinksType | null {
-	const legalLinks = useLegalLinksConfig();
+	const legalLinks = useLegalLinks();
 
 	// Show no links by default or if explicitly null
 	if (links === undefined || links === null) {

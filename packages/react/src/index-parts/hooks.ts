@@ -21,6 +21,7 @@ export {
 	useIABSnapshot,
 	useIdentify,
 	useInit,
+	useLegalLinks,
 	useLocation,
 	useModel,
 	useNoticeDismissal,
